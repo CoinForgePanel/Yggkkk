@@ -1,0 +1,91 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  
+  <!-- User Info identity card -->
+  <div class="bg-gradient-to-tr from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-6 relative shadow-glow-gold overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-24 h-24 rounded-full bg-gold-500/5 filter blur-xl"></div>
+    
+    <div class="flex items-center gap-4 border-b border-slate-850 pb-4">
+      <div class="w-14 h-14 bg-gradient-to-br from-gold-300 to-gold-500 rounded-2xl flex items-center justify-center text-dark-950 font-extrabold text-xl shadow-lg border border-gold-400/20">
+        AS
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Alexander Sterling</h3>
+        <span class="px-2 py-0.5 rounded text-[8px] tracking-wide font-extrabold bg-gold-400/20 text-gold-400 border border-gold-500/20 uppercase mt-1 inline-block">Institutional Tier 3</span>
+      </div>
+    </div>
+
+    <!-- stats of system keys -->
+    <div class="space-y-3 font-mono text-xs">
+      <div class="flex justify-between">
+        <span class="text-slate-500">Official Email</span>
+        <span class="text-slate-300">anthony32143217@gmail.com</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">API Access Token</span>
+        <span class="text-gold-400 cursor-pointer hover:underline flex items-center gap-1" onclick="copyToClipboard('nx_live_51feac98f4544d84f', 'API Token')">
+          nx_live_51fe...9a8f <i data-lucide="copy" class="w-3.5 h-3.5 inline"></i>
+        </span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Connection</span>
+        <span class="text-emerald-400 font-bold">256-bit AES RSA SSL</span>
+      </div>
+    </div>
+
+    <button class="w-full py-2.5 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-red-400 hover:text-red-300 font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer action-trigger-logout">
+      Terminate Secure Session
+    </button>
+  </div>
+
+  <!-- Configurations adjustments column -->
+  <div class="lg:col-span-2 bg-slate-900 border border-slate-805 rounded-2xl p-6 space-y-6">
+    <h3 class="font-display font-medium text-sm text-white border-b border-slate-855 pb-3">Gateway Security & Settings</h3>
+    
+    <!-- toggles selectors -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- Toggle 1: 2FA email -->
+      <div class="flex items-center justify-between p-4 border border-slate-800/80 bg-slate-950/20 rounded-2xl">
+        <div>
+          <span class="text-slate-100 font-semibold text-xs block">2-Factor Email Authentication</span>
+          <span class="text-[10px] text-slate-500 block leading-relaxed mt-0.5">Required on withdrawal events</span>
+        </div>
+        <input type="checkbox" checked class="accent-gold-400 w-5 h-5 cursor-pointer" onclick="showToast('Secure 2FA parameters updated.', 'info')" />
+      </div>
+
+      <!-- Toggle 2: API triggers -->
+      <div class="flex items-center justify-between p-4 border border-slate-800/80 bg-slate-950/20 rounded-2xl">
+        <div>
+          <span class="text-slate-100 font-semibold text-xs block">Restrict Access by IP Whitelists</span>
+          <span class="text-[10px] text-slate-500 block leading-relaxed mt-0.5">Reject calls outside verified VPS</span>
+        </div>
+        <input type="checkbox" class="accent-gold-400 w-5 h-5 cursor-pointer" onclick="showToast('IP Whitelist parameters saved.', 'info')" />
+      </div>
+      
+      <!-- Toggle 3: Theme switch -->
+      <div class="flex items-center justify-between p-4 border border-slate-800/80 bg-slate-950/20 rounded-2xl">
+        <div>
+          <span class="text-slate-100 font-semibold text-xs block">Interpreted Style Theme</span>
+          <span class="text-[10px] text-slate-500 block leading-relaxed mt-0.5 theme-rendered-label">Dark Theme</span>
+        </div>
+        <button class="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:text-slate-100 action-switch-theme cursor-pointer select-none">
+          Toggle Style
+        </button>
+      </div>
+
+      <!-- Toggle 4: Language picker -->
+      <div class="flex items-center justify-between p-4 border border-slate-800/80 bg-slate-950/20 rounded-2xl">
+        <div>
+          <span class="text-slate-100 font-semibold text-xs block">SaaS Operator Language</span>
+          <span class="text-[10px] text-slate-500 block leading-relaxed mt-0.5">Translation profiles</span>
+        </div>
+        <select onchange="showToast('System language updated to ' + this.value, 'info')" class="bg-slate-950 border border-slate-800 text-[11px] font-bold text-slate-300 p-1.5 rounded-lg outline-none cursor-pointer">
+          <option value="English">English (US)</option>
+          <option value="Español">Español</option>
+          <option value="Deutsch">Deutsch</option>
+          <option value="日本語">日本語</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,6 @@
+{
+  "name": "Institutional Crypto Trading Platform",
+  "description": "A premium institutional crypto trading platform SaaS UI with Bybit-inspired dark luxury design, gold accents, bottom navigation, live charts, real-time ticker simulation, and complete dashboard operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

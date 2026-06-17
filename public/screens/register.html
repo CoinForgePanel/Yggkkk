@@ -1,0 +1,67 @@
+<div class="absolute w-[450px] h-[450px] rounded-full bg-gold-400/5 filter blur-[120px] -top-20 -left-20"></div>
+<div class="absolute w-[350px] h-[350px] rounded-full bg-gold-500/5 filter blur-[90px] bottom-0 right-0"></div>
+
+<div class="w-full max-w-md glass-card rounded-3xl p-8 border border-slate-800/80 shadow-glass relative z-10 fade-in">
+  <div class="flex flex-col items-center mb-6 text-center">
+    <h1 class="font-display font-bold text-2xl tracking-tight text-white">PROPRIETARY ENLISTMENT</h1>
+    <p class="text-xs text-slate-400/90 mt-1 uppercase tracking-widest font-semibold">Generate trading credentials</p>
+  </div>
+
+  <form id="form-register-payload" class="space-y-4">
+    <div>
+      <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1" for="reg-name-input">Full Legal Name</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </span>
+        <input type="text" id="reg-name-input" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm text-slate-100 outline-none transition" placeholder="Alexander Sterling" required />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1" for="reg-email-input">Official Email Address</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+        </span>
+        <input type="email" id="reg-email-input" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm text-slate-100 outline-none transition" placeholder="alex@nexuscorp.com" required />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1" for="reg-password-input">Initialize Password</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </span>
+        <input type="password" id="reg-password-input" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm text-slate-100 outline-none transition" placeholder="••••••••••••" required />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1" for="reg-ref-input">Referral Invitation (Optional)</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="tag" class="w-4 h-4"></i>
+        </span>
+        <input type="text" id="reg-ref-input" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm text-slate-100 outline-none transition" placeholder="NEXUS-778X" />
+      </div>
+    </div>
+
+    <div class="flex items-start gap-2.5 py-1">
+      <input type="checkbox" id="reg-terms-checkbox" class="accent-gold-400 mt-1 cursor-pointer" required />
+      <label for="reg-terms-checkbox" class="text-slate-400 text-[11px] leading-relaxed cursor-pointer select-none">
+        I acknowledge that I am a Qualified Institutional Buyer. I explicitly accept the risk disclosures and terms of service.
+      </label>
+    </div>
+
+    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-dark-900 font-bold text-sm tracking-wide transition shadow-lg cursor-pointer">
+      Create System Key
+    </button>
+  </form>
+
+  <p class="text-xs text-slate-400 text-center mt-6">
+    Possess institutional access keys?
+    <a href="#/login" class="text-gold-400 font-bold hover:underline transition">Verify Cryptocredentials</a>
+  </p>
+</div>

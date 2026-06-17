@@ -1,0 +1,48 @@
+<div class="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+  <div>
+    <h2 class="font-display font-bold text-2xl text-white">Interactive Crypto Spot Markets</h2>
+    <p class="text-xs text-slate-400 mt-1">Real-time aggregate order book indexes updating live on site</p>
+  </div>
+
+  <!-- Market search bar -->
+  <div class="relative w-full md:max-w-xs">
+    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+      <i data-lucide="search" class="w-4 h-4"></i>
+    </span>
+    <input type="text" id="markets-search-bar" class="w-full pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-800 focus:border-gold-500 rounded-xl text-xs font-semibold text-slate-100 outline-none transition" placeholder="Search Symbol (e.g. BTC)..." />
+  </div>
+</div>
+
+<!-- Market Filter Tabs -->
+<div class="flex gap-2 pb-1 border-b border-slate-800 shadow-sm overflow-x-auto no-scrollbar">
+  <button data-filter="all" class="mkt-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-gold-400 text-dark-900 cursor-default transition">
+    All Spot Tickers
+  </button>
+  <button data-filter="gainers" class="mkt-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-slate-100 cursor-pointer transition">
+    🔥 Top Gainers
+  </button>
+  <button data-filter="losers" class="mkt-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-slate-100 cursor-pointer transition">
+    📉 Top Losers
+  </button>
+</div>
+
+<!-- Market Listing Table -->
+<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+  <div class="overflow-x-auto no-scrollbar">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-950/20 text-[10px] text-slate-500 uppercase tracking-wider font-bold border-b border-slate-850">
+          <th class="py-3 px-4 font-bold">Trading Pair</th>
+          <th class="py-3 px-4 font-bold">Standard Price</th>
+          <th class="py-3 px-4 font-bold">24h Performance</th>
+          <th class="py-3 px-4 font-bold">24h Peak High</th>
+          <th class="py-3 px-4 font-bold">24h Aggregate Volume</th>
+          <th class="py-3 px-4 text-right font-bold">Action</th>
+        </tr>
+      </thead>
+      <tbody id="markets-list-body" class="divide-y divide-slate-800/50">
+        <!-- Dynamic JS Row Generation -->
+      </tbody>
+    </table>
+  </div>
+</div>

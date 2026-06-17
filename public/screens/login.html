@@ -1,0 +1,77 @@
+<!-- Glow background bubbles -->
+<div class="absolute w-[450px] h-[450px] rounded-full bg-gold-400/5 filter blur-[120px] -top-20 -left-20"></div>
+<div class="absolute w-[350px] h-[350px] rounded-full bg-gold-500/5 filter blur-[90px] bottom-0 right-0"></div>
+
+<div class="w-full max-w-md glass-card rounded-3xl p-8 border border-slate-800/80 shadow-glass relative z-10 fade-in">
+  <!-- Brand Logo Header -->
+  <div class="flex flex-col items-center mb-8 text-center">
+    <div class="w-14 h-14 bg-gradient-to-b from-gold-300 to-gold-500 rounded-2xl flex items-center justify-center shadow-lg shadow-gold-500/15 mb-3">
+      <i data-lucide="shield-check" class="w-8 h-8 text-dark-950 stroke-[2]"></i>
+    </div>
+    <h1 class="font-display font-bold text-2xl tracking-tight text-white">NEXUS OPERATIONAL HUB</h1>
+    <p class="text-xs text-slate-400/90 mt-1 uppercase tracking-widest font-semibold">Institutional Grade Liquidity</p>
+  </div>
+
+  <form id="form-login-payload" class="space-y-5">
+    <div>
+      <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2" for="login-email-input">Institutional Email</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+        </span>
+        <input type="email" id="login-email-input" class="w-full pl-10 pr-4 py-3 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm font-medium text-slate-100 outline-none transition" placeholder="anthony32143217@gmail.com" required value="anthony32143217@gmail.com" />
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between items-center mb-2">
+        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider" for="login-password-input">Security Password</label>
+        <a href="javascript:showToast('Password reset pipeline has been dispatched to admin.', 'warning')" class="text-[11px] text-gold-400 font-bold hover:underline transition">Forgot Code?</a>
+      </div>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+        </span>
+        <input type="password" id="login-password-input" class="w-full pl-10 pr-11 py-3 bg-slate-900/40 border border-slate-800 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 rounded-xl text-sm font-mono text-slate-100 outline-none transition" placeholder="••••••••••••" required value="123456" />
+        <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-300" onclick="const p = document.getElementById('login-password-input'); p.type = p.type === 'password'?'text':'password'">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Autofill Note -->
+    <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800/80 text-[11px] text-slate-400 flex gap-2">
+      <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+      <span>This is a test credential. Simply press the launch key below to inspect the functional trading dashboard panels.</span>
+    </div>
+
+    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-dark-900 font-bold text-sm tracking-wide shadow-lg shadow-gold-500/10 hover:shadow-gold-500/20 active:scale-[0.99] transition cursor-pointer">
+      Access Terminal Account
+    </button>
+  </form>
+
+  <div class="mt-6 flex flex-col gap-4 text-center">
+    <div class="relative flex py-2 items-center">
+      <div class="flex-grow border-t border-slate-800/80"></div>
+      <span class="flex-shrink mx-3 text-[10px] text-slate-500 uppercase tracking-widest font-bold">Secure Gateway Access</span>
+      <div class="flex-grow border-t border-slate-800/80"></div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2">
+      <button onclick="showToast('Federated Authentication (Google) initiated.', 'info')" class="flex items-center justify-center py-2.5 rounded-xl border border-slate-800/80 hover:bg-slate-800/30 transition text-slate-300">
+        <i data-lucide="chrome" class="w-4 h-4"></i>
+      </button>
+      <button onclick="showToast('Apple ID secure exchange initiated.', 'info')" class="flex items-center justify-center py-2.5 rounded-xl border border-slate-800/80 hover:bg-slate-800/30 transition text-slate-300">
+        <i data-lucide="apple" class="w-4 h-4"></i>
+      </button>
+      <button onclick="showToast('Telegram OAuth channel secured.', 'info')" class="flex items-center justify-center py-2.5 rounded-xl border border-slate-800/80 hover:bg-slate-800/30 transition text-slate-300">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <p class="text-xs text-slate-400 mt-2">
+      New proprietary account required?
+      <a href="#/register" class="text-gold-400 font-bold hover:underline transition">Establish Membership</a>
+    </p>
+  </div>
+</div>

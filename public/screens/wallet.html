@@ -1,0 +1,113 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  
+  <!-- Asset Balance Breakdowns card -->
+  <div class="bg-gradient-to-tr from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 relative overflow-hidden shadow-glow-gold">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35"></div>
+    
+    <div class="relative z-10 flex flex-col justify-between h-full gap-8">
+      <div>
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-xs uppercase font-semibold text-slate-400 tracking-wider">Estimated Total Balance</span>
+            <h2 class="text-3xl font-display font-extrabold text-white mt-2 total-net-usd">
+              $41,250.75 USD
+            </h2>
+          </div>
+          <button class="bg-slate-800 hover:bg-slate-700 p-2 rounded-lg text-slate-400 hover:text-slate-100 transition action-toggle-balance-eye cursor-pointer">
+            <i data-lucide="eye" class="w-4 h-4 balance-eye-icon"> </i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="openModal('deposit-modal')" class="flex-1 py-3 px-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-dark-900 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-gold-500 transition cursor-pointer">
+          <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i> Deposit USDT
+        </button>
+        <button onclick="openModal('withdraw-modal')" class="flex-1 py-3 px-4 rounded-xl bg-slate-905 hover:bg-slate-800 text-slate-100 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-800 transition cursor-pointer">
+          <i data-lucide="arrow-up-from-line" class="w-4 h-4"></i> Withdraw USDT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Coins Ledger rows -->
+  <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-5">
+    <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Token Asset Allocation</span>
+      <span class="text-[10px] text-slate-500 font-sans tracking-wide">SECURE COLD WALLET SAFEGUARD</span>
+    </div>
+    
+    <div class="space-y-4 font-mono text-xs">
+      <!-- Row Tether -->
+      <div class="flex justify-between items-center py-2 border-b border-slate-800/60">
+        <div class="flex items-center gap-2 font-sans">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center justify-center font-extrabold text-sm">$</div>
+          <div>
+            <span class="text-slate-100 font-bold block">Tether USDT</span>
+            <span class="text-[10px] text-slate-500 block">Pegged Stablecoin</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span id="wallet-usdt-balance" class="text-slate-200 font-bold block">9,150.75</span>
+          <span class="text-[10px] text-slate-400 block">$9,150.75 USD</span>
+        </div>
+      </div>
+
+      <!-- Row BTC -->
+      <div class="flex justify-between items-center py-2 border-b border-slate-800/60">
+        <div class="flex items-center gap-2 font-sans">
+          <div class="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-500 border border-orange-500/20 flex items-center justify-center font-bold text-sm">₿</div>
+          <div>
+            <span class="text-slate-100 font-bold block">Bitcoin BTC</span>
+            <span class="text-[10px] text-slate-500 block">Primary Blockchain</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span id="wallet-btc-balance" class="text-slate-200 font-bold block">0.14582</span>
+          <span class="text-[10px] text-slate-400 block">$9,831.25 USD</span>
+        </div>
+      </div>
+
+      <!-- Row ETH -->
+      <div class="flex justify-between items-center py-2">
+        <div class="flex items-center gap-2 font-sans">
+          <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 border border-purple-500/20 flex items-center justify-center font-bold text-sm">Ξ</div>
+          <div>
+            <span class="text-slate-100 font-bold block">Ethereum ETH</span>
+            <span class="text-[10px] text-slate-405 block">Smart Contract Core</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span id="wallet-eth-balance" class="text-slate-200 font-bold block">1.850</span>
+          <span class="text-[10px] text-slate-400 block">$6,497.66 USD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Transaction limits notice + ledger -->
+<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+  <div class="p-4 bg-slate-950/60 border-b border-slate-800 flex justify-between items-center">
+    <h3 class="font-display font-medium text-sm text-white flex items-center gap-2">
+      <i data-lucide="history" class="w-4 h-4 text-gold-400"></i> Completed Ledger Logs
+    </h3>
+  </div>
+
+  <div class="overflow-x-auto no-scrollbar">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-950/20 text-[10px] text-slate-500 uppercase tracking-wider font-bold border-b border-slate-850">
+          <th class="py-3 px-4 font-bold">Transfer / Position Action</th>
+          <th class="py-3 px-4 font-bold">Aggregate Size</th>
+          <th class="py-3 px-4 font-bold">Processing Date</th>
+          <th class="py-3 px-4 font-bold">Secured TX hash</th>
+          <th class="py-3 px-4 text-center font-bold">Fulfillment</th>
+        </tr>
+      </thead>
+      <tbody id="wallet-tx-history" class="divide-y divide-slate-850">
+        <!-- JS Injected table log rows -->
+      </tbody>
+    </table>
+  </div>
+</div>

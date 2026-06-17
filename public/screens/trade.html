@@ -1,0 +1,191 @@
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+  
+  <!-- Left col: Interactive Order Book Matches -->
+  <div class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4 h-[440px] lg:h-auto overflow-hidden">
+    <div>
+      <dt class="text-xs uppercase font-bold tracking-wider text-slate-400 pb-2 border-b border-slate-800 flex justify-between items-center">
+        <span>Order Placement Book</span>
+        <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800/80 text-gold-400 border border-slate-700/60 font-mono tracking-wide">0.1 USDT</span>
+      </dt>
+
+      <!-- Order Book depth blocks (Asks Red) -->
+      <div class="space-y-1 my-3 font-mono text-[11px]">
+        <div class="flex justify-between items-center text-red-500 order-book-depth-row">
+          <span>67510.50</span>
+          <span class="vol-target">0.245</span>
+          <span class="text-slate-600">16,540</span>
+        </div>
+        <div class="flex justify-between items-center text-red-500 order-book-depth-row">
+          <span>67490.00</span>
+          <span class="vol-target">1.189</span>
+          <span class="text-slate-600">80,150</span>
+        </div>
+        <div class="flex justify-between items-center text-red-500 order-book-depth-row">
+          <span>67450.20</span>
+          <span class="vol-target">0.680</span>
+          <span class="text-slate-600">45,860</span>
+        </div>
+      </div>
+
+      <!-- Spread banner -->
+      <div class="py-2 px-3 border-y border-slate-800/60 bg-slate-950/60 flex justify-between items-center text-xs my-2">
+        <span class="font-mono font-bold text-green-500 tracking-wider text-sm flex items-center gap-1">
+          <span class="active-symbol-label">BTC/USDT</span> <span id="header-active-price">67420.50</span>
+        </span>
+        <span id="header-active-change" class="text-green-500 font-mono font-semibold text-[11px]">
+          +3.42%
+        </span>
+      </div>
+
+      <!-- Bids green -->
+      <div class="space-y-1 font-mono text-[11px] mb-3">
+        <div class="flex justify-between items-center text-green-500 order-book-depth-row">
+          <span>67390.80</span>
+          <span class="vol-target">0.912</span>
+          <span class="text-slate-600">61,480</span>
+        </div>
+        <div class="flex justify-between items-center text-green-500 order-book-depth-row">
+          <span>67360.00</span>
+          <span class="vol-target">2.140</span>
+          <span class="text-slate-600">144,150</span>
+        </div>
+        <div class="flex justify-between items-center text-green-500 order-book-depth-row">
+          <span>67310.40</span>
+          <span class="vol-target">0.450</span>
+          <span class="text-slate-600">30,280</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live trade feed print ticker -->
+    <div>
+      <span class="text-[10px] text-slate-500 block uppercase font-bold tracking-wider mb-2">Real-time match prints</span>
+      <div id="order-book-ticker-list" class="space-y-1.5 h-[140px] overflow-hidden no-scrollbar">
+        <!-- Dynamic Match entries injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mid Col: SVG Candlesticks Trading Chart -->
+  <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+    <!-- Grid Header -->
+    <div class="flex justify-between items-center border-b border-slate-800 pb-3 flex-wrap gap-2">
+      <div class="flex items-center gap-3">
+        <h3 class="font-display font-bold text-base text-white hover:underline cursor-pointer flex items-center gap-1.5">
+          <i data-lucide="activity" class="text-gold-400 w-5 h-5"></i>
+          <span class="active-symbol-label">BTC/USDT</span>
+        </h3>
+        <!-- Intervals selections -->
+        <div class="flex gap-1 bg-slate-950 p-1 rounded-lg">
+          <button class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold-400 text-dark-900">1H</button>
+          <button class="px-2 py-0.5 rounded text-[10px] font-bold text-slate-500 hover:text-slate-200" onclick="showToast('Loading 1D structural candles...', 'info')">1D</button>
+          <button class="px-2 py-0.5 rounded text-[10px] font-bold text-slate-500 hover:text-slate-200" onclick="showToast('Loading 15m structural candles...', 'info')">15M</button>
+        </div>
+      </div>
+      
+      <span class="text-[11px] text-slate-400 flex items-center gap-1.5 font-mono">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Index Source: Binance Spot Match Pool API
+      </span>
+    </div>
+
+    <!-- SVG live chart frame -->
+    <div id="live-trading-chart" class="p-2 border border-slate-800/80 bg-slate-950/30 rounded-xl relative overflow-hidden min-h-[300px]">
+      <!-- Interactive Chart Rendered dynamically -->
+    </div>
+
+    <!-- Open trades panel nested inside workspace -->
+    <div class="mt-2 border-t border-slate-800 pt-4">
+      <h4 class="text-xs uppercase font-bold tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+        <i data-lucide="layers" class="w-4 h-4"></i> Positions under Active symbol
+      </h4>
+      <div class="overflow-x-auto no-scrollbar max-h-[140px] overflow-y-auto">
+        <table class="w-full text-left">
+          <tbody id="trade-screen-positions-body" class="text-xs">
+            <!-- Handled inside table matching Positions state -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right col: Advanced Buy/Sell Position Forms -->
+  <div class="lg:col-span-1 bg-gradient-to-b from-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-5 shadow-glow-gold flex flex-col justify-between gap-5">
+    <div class="space-y-4">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+        <span class="text-xs font-bold text-slate-100 uppercase tracking-widest">Execute Position</span>
+        <!-- Info level leverage -->
+        <span class="text-[10px] text-slate-500 font-bold">CROSS / ISOLATED</span>
+      </div>
+
+      <!-- Order Type Options -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950 rounded-xl">
+        <button class="py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-100 border border-slate-800 cursor-default">
+          Limit Order
+        </button>
+        <button onclick="showToast('Market orders automatically match current ask depth.', 'info')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-300 transition cursor-pointer">
+          Market Price
+        </button>
+      </div>
+
+      <!-- Price input fields -->
+      <div>
+        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="trade-price-input">Order Price (USDT)</label>
+        <input type="number" id="trade-price-input" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono font-bold text-slate-100 outline-none focus:border-gold-400" value="67420.50" step="0.1" />
+      </div>
+
+      <!-- Leverage Selector dropdown -->
+      <div>
+        <div class="flex justify-between mb-1">
+          <label class="block text-[10px] uppercase font-bold text-slate-400" for="trade-leverage-select">Leverage multiplier</label>
+          <span class="text-gold-400 text-[10px] font-mono font-bold">Margin Buffer x20 max</span>
+        </div>
+        <select id="trade-leverage-select" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono text-slate-200 outline-none focus:border-gold-400 cursor-pointer">
+          <option value="5">5x Cross Margin Leverage</option>
+          <option value="10">10x Isolated Leverage</option>
+          <option value="20" selected>20x High Frequency Leverage</option>
+          <option value="50">50x Ultra Leverage (Admin-Tier)</option>
+        </select>
+      </div>
+
+      <!-- Position quantity size -->
+      <div>
+        <div class="flex justify-between mb-1">
+          <label class="block text-[10px] uppercase font-bold text-slate-400" for="trade-qty-input">Position Size (BTC)</label>
+          <span class="text-slate-500 text-[10px] font-mono">Min 0.0001 BTC</span>
+        </div>
+        <input type="number" id="trade-qty-input" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono font-bold text-slate-100 outline-none focus:border-gold-400" placeholder="0.05" value="0.05" step="0.001" />
+      </div>
+
+      <!-- Percentage Quick Select buttons -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button data-pct="25" class="slider-pct-btn py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-slate-400 hover:text-slate-100 font-mono font-bold transition cursor-pointer">25%</button>
+        <button data-pct="50" class="slider-pct-btn py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-slate-400 hover:text-slate-100 font-mono font-bold transition cursor-pointer">50%</button>
+        <button data-pct="75" class="slider-pct-btn py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-slate-400 hover:text-slate-100 font-mono font-bold transition cursor-pointer">75%</button>
+        <button data-pct="100" class="slider-pct-btn py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] text-slate-400 hover:text-slate-100 font-mono font-bold transition cursor-pointer">100%</button>
+      </div>
+    </div>
+
+    <!-- Cost estimation checkout -->
+    <div class="space-y-3 font-mono text-xs">
+      <div class="flex justify-between items-center text-slate-400">
+        <span>Required Margin cost:</span>
+        <span class="text-white font-bold"><span id="estimated-margin-cost">168.55</span> USDT</span>
+      </div>
+      
+      <div class="flex justify-between items-center text-slate-505 text-[10px]">
+        <span>Available USDT capital:</span>
+        <span class="text-slate-300 font-bold"><span class="total-net-usdt">LOADING...</span> USDT</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button id="btn-execute-buy-trigger" class="py-3 px-4 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-xs uppercase tracking-wide shadow-lg shadow-green-500/10 cursor-pointer transition">
+          Buy / Long
+        </button>
+        <button id="btn-execute-sell-trigger" class="py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wide shadow-lg shadow-red-500/10 cursor-pointer transition">
+          Sell / Short
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus - Institutional Crypto Trading Platform</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+              display: ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              gold: {
+                50: '#fefbeb',
+                100: '#fef3c7',
+                200: '#fde58a',
+                300: '#fbd24e',
+                400: '#F5C542', // Custom Gold Bybit-like
+                500: '#d4af37',
+                600: '#b8942b',
+                700: '#91711e',
+                950: '#1e1402',
+              },
+              dark: {
+                950: '#070a12',
+                900: '#0B0F19', // Main Background
+                850: '#0D111C',
+                800: '#0F172A', // Panel cards
+                700: '#1E293B', // Borders and input
+                600: '#334155',
+              }
+            },
+            boxShadow: {
+              'glow-gold': '0 0 15px -3px rgba(245, 197, 66, 0.15)',
+              'glow-green': '0 0 15px -3px rgba(34, 197, 94, 0.15)',
+              'glow-red': '0 0 15px -3px rgba(239, 68, 68, 0.15)',
+              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom Styling Overrides -->
+    <style type="text/css">
+      /* Glassmorphism backing */
+      .glass-card {
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      /* Light mode overrides inside cards */
+      .light .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      /* Hide standard scrollbars for trading panels */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Transitions for theme swaps and router page load */
+      .fade-in {
+        animation: fadeIn 0.28s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Real-time price flashing animations */
+      .flash-green {
+        animation: flashGreen 0.7s ease-out;
+      }
+      .flash-red {
+        animation: flashRed 0.7s ease-out;
+      }
+      @keyframes flashGreen {
+        0% { background-color: rgba(34, 197, 94, 0.18); }
+        100% { background-color: transparent; }
+      }
+      @keyframes flashRed {
+        0% { background-color: rgba(239, 68, 68, 0.18); }
+        100% { background-color: transparent; }
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#0B0F19] text-slate-100 font-sans tracking-tight leading-normal selection:bg-gold-950 antialiased overflow-x-hidden min-h-screen transition-colors duration-200 pb-20 md:pb-6">
+    
+    <!-- --- REUSABLE TOAST ALERTS CONTAINER --- -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
+
+    <!-- ============================================== -->
+    <!-- 🔑 LOGIN SCREEN (RELOADED ON DEFAULT /#LOGIN) ---- -->
+    <!-- ============================================== -->
+    <section id="screen-login" class="hidden min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-tr from-dark-950 via-dark-900 to-dark-850 relative overflow-hidden"></section>
+
+    <!-- ============================================== -->
+    <!-- 📝 REGISTER SCREEN (/#REGISTER) ---------------- -->
+    <!-- ============================================== -->
+    <section id="screen-register" class="hidden min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-tr from-dark-950 via-dark-900 to-dark-850 relative overflow-hidden"></section>
+
+    <!-- ============================================== -->
+    <!-- 💻 MAIN CORE APPLICATION WRAPPER (APP SHELL) --- -->
+    <!-- ============================================== -->
+    <div id="app-shell-root" class="hidden min-h-screen flex flex-col">
+      <!-- 🪐 DESKTOP SIDEBAR + HEADER -->
+      <header class="bg-slate-950/80 dark:bg-slate-950/80 border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-40 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+          
+          <!-- BRAND CORE -->
+          <a href="#/" class="flex items-center gap-2.5 select-none">
+            <div class="w-8 h-8 rounded-lg bg-gold-400 flex items-center justify-center shadow-lg shadow-gold-500/10">
+              <i data-lucide="shield-check" class="w-5 h-5 text-dark-950 stroke-[2.5]"></i>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-[#f3f4f6] dark:text-white tracking-wide text-sm flex items-center gap-1">
+                NEXUS <span class="bg-gold-400/15 text-gold-400 text-[8px] font-bold px-1.5 py-0.5 rounded tracking-widest uppercase">PRO</span>
+              </span>
+              <span class="text-[9px] text-slate-400 block font-semibold uppercase tracking-widest leading-none">Institutional</span>
+            </div>
+          </a>
+
+          <!-- DESKTOP TOP NAV LINKS (HIDDEN ON MOBILE) -->
+          <nav class="hidden md:flex items-center gap-1">
+            <a href="#/" id="nav-btn-home" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="#/markets" id="nav-btn-markets" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+              <span>Markets</span>
+            </a>
+            <a href="#/trade" id="nav-btn-trade" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors" onclick="selectActiveSymbol('BTC/USDT')">
+              <i data-lucide="chart-candlestick" class="w-4 h-4"></i>
+              <span>Trade</span>
+            </a>
+            <a href="#/wallet" id="nav-btn-wallet" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+              <span>Wallet</span>
+            </a>
+            <a href="#/signals" id="nav-btn-signals" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Signals</span>
+            </a>
+            <a href="#/referral" id="nav-btn-referral" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Referral</span>
+            </a>
+            <a href="#/profile" id="nav-btn-profile" class="flex items-center gap-1.5 text-xs font-semibold py-2 px-3 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
+              <i data-lucide="user-cog" class="w-4 h-4"></i>
+              <span>Profile</span>
+            </a>
+          </nav>
+
+          <!-- HEADER ACTIONS -->
+          <div class="flex items-center gap-3">
+            <!-- Feed Indicator Status badge -->
+            <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 text-green-500 text-[10px] font-bold font-mono tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+              <span>LIVE CORE FEED</span>
+            </div>
+
+            <!-- Global UTC Clock -->
+            <span id="utc-clock" class="hidden lg:inline text-xs font-mono text-slate-400 font-medium bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">
+              UTC LOADING...
+            </span>
+
+            <!-- Signals Notice bell -->
+            <button id="header-notification-button" class="relative p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-100 transition cursor-pointer">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="header-unread-notification-count" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+            </button>
+
+            <!-- Dropdown user settings -->
+            <div class="relative group">
+              <button class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left cursor-pointer transition">
+                <div class="w-6 h-6 rounded bg-gold-400 flex items-center justify-center text-dark-900 font-bold text-xs uppercase">
+                  AS
+                </div>
+                <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+              </button>
+              
+              <!-- Dropdown tooltip panel -->
+              <div class="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
+                <div class="px-3 py-2 border-b border-slate-800">
+                  <p class="text-xs font-bold text-slate-100">Alexander Sterling</p>
+                  <p class="text-[10px] text-slate-500 truncate mt-0.5">anthony32143217@gmail.com</p>
+                </div>
+                <a href="#/profile" class="flex items-center gap-2 px-3 py-2 text-xs text-slate-300 hover:bg-slate-800 rounded-lg mt-1">
+                  <i data-lucide="user" class="w-3.5 h-3.5"></i> Profile Setting
+                </a>
+                <a href="#/wallet" class="flex items-center gap-2 px-3 py-2 text-xs text-slate-300 hover:bg-slate-800 rounded-lg">
+                  <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Wallet Center
+                </a>
+                <hr class="border-slate-800 my-1">
+                <button class="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10 rounded-lg text-left action-trigger-logout cursor-pointer">
+                  <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Out
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- 🖥️ MAIN WRAPPER BODY CONTENT -->
+      <main class="flex-grow max-w-7xl mx-auto w-full px-4 md:px-6 py-6 md:py-8 self-center">
+
+        <!-- ============================================== -->
+        <!-- 🏠 SCREEN 1: PORTFOLIO DASHBOARD (/#/) -------- -->
+        <!-- ============================================== -->
+        <section id="screen-dashboard" class="hidden space-y-6 fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 📊 SCREEN 2: MARKETS LIST (/#/MARKETS) -------- -->
+        <!-- ============================================== -->
+        <section id="screen-markets" class="hidden space-y-6 fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 💹 SCREEN 3: TRADING WORKSPACE (/#/TRADE) ------ -->
+        <!-- ============================================== -->
+        <section id="screen-trade" class="hidden fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 👛 SCREEN 4: WALLET SYSTEM (/#/WALLET) -------- -->
+        <!-- ============================================== -->
+        <section id="screen-wallet" class="hidden space-y-6 fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 🔔 SCREEN 5: AI TRADING SIGNALS (/#/SIGNALS) --- -->
+        <!-- ============================================== -->
+        <section id="screen-signals" class="hidden space-y-6 fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 👥 SCREEN 6: REFERRALS (/#/REFERRAL) ----------- -->
+        <!-- ============================================== -->
+        <section id="screen-referral" class="hidden space-y-6 fade-in"></section>
+
+        <!-- ============================================== -->
+        <!-- 👤 SCREEN 7: PROFILE SETTINGS (/#/PROFILE) ---- -->
+        <!-- ============================================== -->
+        <section id="screen-profile" class="hidden space-y-6 fade-in"></section>
+
+      </main>
+
+      <!-- 📱 CORE BOTTOM NAVIGATION (MOBILE-ONLY VISIBLE STICKY BAR) -->
+      <nav class="md:hidden fixed bottom-1.5 left-1.5 right-1.5 glass-card border border-slate-800 rounded-2xl shadow-2xl z-40 p-2 flex items-center justify-around h-16 self-center">
+        <a href="#/" id="nav-btn-home-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Dashboard</span>
+        </a>
+        <a href="#/markets" id="nav-btn-markets-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="trending-up" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Markets</span>
+        </a>
+        <a href="#/trade" id="nav-btn-trade-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer" onclick="selectActiveSymbol('BTC/USDT')">
+          <i data-lucide="chart-candlestick" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Trade</span>
+        </a>
+        <a href="#/wallet" id="nav-btn-wallet-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="wallet" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Wallet</span>
+        </a>
+        <a href="#/signals" id="nav-btn-signals-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Signals</span>
+        </a>
+        <a href="#/referral" id="nav-btn-referral-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Referrals</span>
+        </a>
+        <a href="#/profile" id="nav-btn-profile-mobile" class="flex flex-col items-center justify-center p-1 text-slate-400 hover:text-slate-100 cursor-pointer">
+          <i data-lucide="user-cog" class="w-5 h-5"></i>
+          <span class="text-[9px] font-bold mt-1 font-sans">Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 🗄️ REUSABLE PORTALS / MODALS CONTAINERS -------- -->
+    <!-- ============================================== -->
+
+    <!-- Modal 1: DEPOSIT USD GATEWAY -->
+    <div id="deposit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-md glass-card rounded-2xl border border-slate-800 shadow-2xl p-6 relative z-10 fade-in">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-850 mb-4">
+          <h3 class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+            <i data-lucide="arrow-down-to-line" class="text-gold-400 w-4.5 h-4.5"></i> Deposit Safe Wallet Gateway
+          </h3>
+          <button onclick="closeModal('deposit-modal')" class="text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="form-deposit-simulation" class="space-y-4">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="deposit-network-select">Select Deposit Protocol</label>
+            <select id="deposit-network-select" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 text-xs text-slate-200 rounded-lg outline-none">
+              <option value="TRC-20">TRON Network (TRC-20) - 1 USDT fee</option>
+              <option value="ERC-20">Ethereum Network (ERC-20) - 12 USDT fee</option>
+              <option value="BSC">BNB Chain (BEP-20) - 0.2 USDT fee</option>
+              <option value="Solana">Solana Layer 1 (SPL) - 0.5 USDT fee</option>
+            </select>
+          </div>
+
+          <!-- address box slot -->
+          <div class="p-4 bg-slate-950 border border-slate-800/80 rounded-xl space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] text-slate-500 uppercase block font-semibold">Tether Deposit address</span>
+              <button type="button" id="btn-copy-deposit-address" class="text-[10px] text-gold-400 font-bold hover:underline">Copy Address</button>
+            </div>
+            <!-- address copier text -->
+            <span id="deposit-rendered-address" class="font-mono text-slate-200 break-all select-all text-xs tracking-wider block text-center py-1">
+              TXbDeUhpY7KzKszUeN6wS4gGgP19mN99e1
+            </span>
+          </div>
+
+          <!-- Simulated volume injection -->
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="deposit-amount-input">Simulated Deposit size (USDT)</label>
+            <input type="number" id="deposit-amount-input" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 text-xs font-mono font-bold rounded-lg outline-none focus:border-gold-400" placeholder="5000" min="10" max="99000" required value="5000" />
+          </div>
+
+          <div class="p-3 bg-gold-400/5 text-[10px] text-gold-400 rounded-xl leading-relaxed border border-gold-500/10">
+            Deposits are simulated instantly inside this browser Sandbox ledger. No real currency is linked, allowing risk-free portfolio tests.
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-gold-400 hover:bg-gold-300 text-dark-900 font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer">
+            Confirm simulated deposit
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: WITHDRAW TRANSFERS -->
+    <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-md glass-card rounded-2xl border border-slate-800 shadow-2xl p-6 relative z-10 fade-in">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-850 mb-4">
+          <h3 class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+            <i data-lucide="arrow-up-from-line" class="text-gold-400 w-4.5 h-4.5"></i> Withdraw Safe Wallet
+          </h3>
+          <button onclick="closeModal('withdraw-modal')" class="text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="form-withdraw-simulation" class="space-y-4">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="withdraw-address-input">Receiver Address destination</label>
+            <input type="text" id="withdraw-address-input" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 text-xs font-mono rounded-lg outline-none focus:border-gold-400" placeholder="TXbDeUhpY7KzKszUeN6wS4gGgP19m..." required />
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="withdraw-network-select">Select Transfer Protocol</label>
+            <select id="withdraw-network-select" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 text-xs text-slate-200 rounded-lg outline-none">
+              <option value="TRC-20">TRON Network (TRC-20) - 1.00 USDT network fee</option>
+              <option value="ERC-20">Ethereum Network (ERC-20) - 15.00 USDT network fee</option>
+              <option value="Solana">Solana (SPL) - 0.50 USDT network fee</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1" for="withdraw-amount-input">Withdrawal amount (USDT)</label>
+            <input type="number" id="withdraw-amount-input" class="w-full py-2.5 px-3 bg-slate-900 border border-slate-800 text-xs font-mono font-bold rounded-lg outline-none focus:border-gold-400" placeholder="1000" min="10" required />
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-gold-400 hover:bg-gold-300 text-dark-900 font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer">
+            Initiate withdrawal clearance
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 3: CONFIRM TRADE CHECK RECEIPT -->
+    <div id="confirm-trade-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-sm glass-card rounded-2xl border border-slate-800 shadow-2xl p-6 relative z-10 fade-in">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-850 mb-4">
+          <h3 class="font-display font-extrabold text-sm text-white">PROPRIETARY TRADE CLEARANCE</h3>
+          <button onclick="closeModal('confirm-trade-modal')" class="text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-xs text-slate-400 leading-normal">Confirming the trade executes standard margin ledger entry. Verify details carefully:</p>
+          
+          <div class="p-4 bg-slate-950 border border-slate-850 rounded-xl font-mono text-xs space-y-2.5">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Execution Action:</span>
+              <span class="font-bold text-green-500 font-sans" id="confirm-order-type">BUY / LONG</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Index Target:</span>
+              <span class="text-slate-200 font-bold" id="confirm-order-symbol">BTC/USDT</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Order size:</span>
+              <span class="text-slate-200 font-bold" id="confirm-order-size">0.05 BTC</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Limit Price:</span>
+              <span class="text-slate-200 font-bold" id="confirm-order-price">$67,420.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Margin Factor:</span>
+              <span class="text-slate-200 font-bold" id="confirm-order-lev">20x Leverage</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-800 pt-2.5">
+              <span class="text-slate-400">Calculated Margin:</span>
+              <span class="text-gold-400 font-bold" id="confirm-order-margin">168.55 USDT</span>
+            </div>
+          </div>
+
+          <button id="btn-submit-confirmed-execution" class="w-full py-3 bg-gold-400 hover:bg-gold-300 text-dark-900 font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer">
+            Authorize Order Entry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 4: NOTIFICATIONS LIST DRAWER -->
+    <div id="notification-modal" class="hidden fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-sm glass-card rounded-2xl border border-slate-800 shadow-2xl p-6 relative z-10 fade-in">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-850 mb-4">
+          <h3 class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+            <i data-lucide="bell" class="text-gold-400 w-4.5 h-4.5"></i> AI Logs & Notifications
+          </h3>
+          <button onclick="closeModal('notification-modal')" class="text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div id="notifications-drawer-list" class="space-y-1.5 max-h-[300px] overflow-y-auto no-scrollbar">
+          <!-- Dynamically populated from script notifications array -->
+        </div>
+
+        <button onclick="closeModal('notification-modal')" class="w-full py-2 px-4 border border-slate-800 hover:bg-slate-800 text-xs text-slate-300 rounded-lg mt-4 transition cursor-pointer">
+          Dismiss drawer
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 🔌 CORE MODULE LOADER SCRIPTS ----------------- -->
+    <!-- ============================================== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/src/data.js"></script>
+    <script src="/src/utils.js"></script>
+    <script src="/src/main.js"></script>
+    <script>
+      // Initialize Lucide iconography
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
